@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Locora — Arrive Like a Local</title>
+    <title>Locora — The World is Your Neighborhood</title>
     <style>
         :root {
             --bg: #ffffff;
             --text: #1d1d1f;
             --text-secondary: #86868b;
-            --accent: #0066cc; /* Apple Blue */
+            --accent: #0071e3; /* Electric Apple Blue */
             --card-bg: #f5f5f7;
-            --glass: rgba(255, 255, 255, 0.8);
+            --glass: rgba(255, 255, 255, 0.85);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -50,11 +50,11 @@
             justify-content: center;
             border-bottom: 1px solid rgba(0,0,0,0.05);
         }
-        header h1 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+        header h1 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
 
         /* --- Hero --- */
         .hero {
-            height: 85vh;
+            height: 90vh;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -63,19 +63,18 @@
             padding: 0 20px;
         }
         .hero h2 {
-            font-size: clamp(48px, 8vw, 92px);
+            font-size: clamp(48px, 8vw, 96px);
             font-weight: 700;
             letter-spacing: -0.05em;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             color: var(--text);
         }
         .hero p {
-            font-size: clamp(18px, 3vw, 26px);
+            font-size: clamp(18px, 2.5vw, 26px);
             color: var(--text-secondary);
-            max-width: 750px;
-            margin-bottom: 40px;
+            max-width: 800px;
+            margin-bottom: 48px;
             line-height: 1.3;
-            font-weight: 500;
         }
 
         /* --- Video Section --- */
@@ -83,24 +82,22 @@
             width: 90%;
             max-width: 1100px;
             margin: 0 auto 120px;
-            border-radius: 24px;
+            border-radius: 32px;
             overflow: hidden;
             aspect-ratio: 16 / 9;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.1);
-            position: relative;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.12);
             background: #000;
         }
         .video-wrapper iframe {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+            width: 100%; height: 100%;
             border: none;
         }
 
-        /* --- Bento Grid (Features) --- */
+        /* --- Bento Grid Overhaul --- */
         .bento {
             display: grid;
             grid-template-columns: repeat(12, 1fr);
-            grid-auto-rows: 340px;
+            grid-auto-rows: 360px;
             gap: 24px;
             max-width: 1200px;
             margin: 0 auto 120px;
@@ -108,88 +105,78 @@
         }
         .bento-item {
             background: var(--card-bg);
-            border-radius: 32px;
+            border-radius: 34px;
             overflow: hidden;
             position: relative;
-            padding: 40px;
+            padding: 44px;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            transition: all 0.5s cubic-bezier(0.2, 0, 0, 1);
-            border: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.6s cubic-bezier(0.15, 0, 0.15, 1);
         }
-        .bento-item:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .bento-item:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(0,0,0,0.1); }
         
-        .bento-item h3 { font-size: 28px; font-weight: 700; margin-bottom: 12px; z-index: 2; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
-        .bento-item p { color: rgba(255,255,255,0.9); line-height: 1.4; z-index: 2; font-size: 17px; font-weight: 500; }
+        .bento-item h3 { font-size: 30px; font-weight: 700; margin-bottom: 12px; z-index: 2; color: #fff; }
+        .bento-item p { color: rgba(255,255,255,0.85); line-height: 1.4; z-index: 2; font-size: 18px; }
         
-        /* Specific layouts */
         .bento-item.large { grid-column: span 7; }
         .bento-item.small { grid-column: span 5; }
-        .bento-item.full { grid-column: span 12; height: 450px; justify-content: center; text-align: center; }
-        .bento-item.full h3 { color: var(--text); text-shadow: none; font-size: 42px; }
-        .bento-item.full p { color: var(--text-secondary); }
+        .bento-item.full { grid-column: span 12; height: 480px; justify-content: center; text-align: center; }
+        .bento-item.full h3 { color: var(--text); font-size: 48px; letter-spacing: -0.03em; }
+        .bento-item.full p { color: var(--text-secondary); font-size: 22px; max-width: 700px; margin: 0 auto; }
 
         .bento-img {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             object-fit: cover;
             z-index: 1;
-            transition: transform 1.2s cubic-bezier(0.2, 0, 0, 1);
         }
-        .bento-item:hover .bento-img { transform: scale(1.05); }
-
-        /* Dark overlay for text readability on images */
-        .overlay {
+        .bento-overlay {
             position: absolute;
-            bottom: 0; left: 0; width: 100%; height: 60%;
-            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
             z-index: 1;
         }
 
-        /* --- Content Block --- */
+        /* --- Story Block --- */
         .content-block {
             max-width: 1100px;
             margin: 160px auto;
             padding: 0 40px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 100px;
             align-items: center;
         }
-        .content-block img {
-            width: 100%;
-            border-radius: 30px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
-        }
-        .content-text h2 { font-size: 48px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 24px; }
-        .content-text p { font-size: 20px; color: var(--text-secondary); line-height: 1.5; }
+        .content-text h2 { font-size: 54px; font-weight: 700; letter-spacing: -0.04em; margin-bottom: 28px; }
+        .content-text p { font-size: 22px; color: var(--text-secondary); line-height: 1.5; }
+        .content-img { width: 100%; border-radius: 36px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
 
-        /* --- Button --- */
+        /* --- UI Elements --- */
         .btn {
             background: var(--accent);
             color: #fff;
-            padding: 16px 32px;
+            padding: 18px 38px;
             border-radius: 40px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 18px;
-            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            font-size: 19px;
+            transition: all 0.3s ease;
             display: inline-block;
         }
-        .btn:hover { transform: scale(1.03); background: #0055aa; box-shadow: 0 10px 20px rgba(0, 102, 204, 0.2); }
+        .btn:hover { background: #0077ed; transform: scale(1.03); box-shadow: 0 10px 25px rgba(0,113,227,0.3); }
 
         footer {
             text-align: center;
-            padding: 80px 20px;
+            padding: 100px 20px;
             color: var(--text-secondary);
-            font-size: 14px;
-            border-top: 1px solid rgba(0,0,0,0.05);
+            font-size: 15px;
+            border-top: 1px solid #f2f2f2;
         }
 
         @media (max-width: 850px) {
             .bento-item.large, .bento-item.small { grid-column: span 12; }
-            .content-block { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .content-block { grid-template-columns: 1fr; text-align: center; gap: 50px; }
             .hero h2 { font-size: 52px; }
         }
     </style>
@@ -201,69 +188,67 @@
     </header>
 
     <section class="hero reveal">
-        <h2>Visit like a local.</h2>
-        <p>No more searching. No more guessing. Everything you need to navigate a city, the moment you arrive.</p>
-        <a href="https://calendly.com/katiukha2005/30min" class="btn">Book a call</a>
+        <h2>Belong anywhere.</h2>
+        <p>The global guide for people who hate guidebooks. Move through any city with the confidence of a local, from the very first step.</p>
+        <a href="https://calendly.com/katiukha2005/30min" class="btn">Book your discovery call</a>
     </section>
 
     <div class="video-wrapper reveal">
-        <iframe src="https://www.youtube.com/embed/_MhKqkNDrfc?controls=1&modestbranding=1&rel=0" 
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/_MhKqkNDrfc?controls=1&rel=0&showinfo=0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
 
     <section class="content-block reveal">
         <div class="content-text">
-            <h2>Goodbye, chaos.</h2>
-            <p>Every time you arrive in a new city, you do the same thing: endless searching on Google, maps, and notes. Airports, hospitals, local apps... you still feel like you’re missing what actually matters.</p>
+            <h2>Escape the tourist trap.</h2>
+            <p>Travel used to mean chaos: juggling ten apps, decoding transit maps, and hoping for the best. We built Locora to erase the friction. One app, 50,000 cities, and zero guesswork.</p>
         </div>
-        <img src="https://images.unsplash.com/photo-1522199710521-72d69614c702?auto=format&fit=crop&w=1200&q=100" alt="Travel App interface">
+        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=100" class="content-img" alt="Adventure">
     </section>
 
     <div class="bento">
         <div class="bento-item large reveal">
-            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&q=100" class="bento-img">
-            <div class="overlay"></div>
-            <h3>50,000+ Cities</h3>
-            <p>A global knowledge base covering almost every corner of the world.</p>
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1400&q=100" class="bento-img">
+            <div class="bento-overlay"></div>
+            <h3>Infinite Horizons</h3>
+            <p>50,000 cities mapped with precision. Whether it's a hidden mountain village or a neon-lit metropolis, you’re covered.</p>
         </div>
 
         <div class="bento-item small reveal">
-            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=100" class="bento-img">
-            <div class="overlay"></div>
-            <h3>Local Secrets</h3>
-            <p>Tips from locals and travelers who’ve just been there.</p>
+            <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1000&q=100" class="bento-img">
+            <div class="bento-overlay"></div>
+            <h3>Authentic Beats</h3>
+            <p>Access the pulse of the city with real-time tips from residents and travelers who just left.</p>
         </div>
 
         <div class="bento-item small reveal">
             <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1000&q=100" class="bento-img">
-            <div class="overlay"></div>
-            <h3>Safe & Secure</h3>
-            <p>Direct access to hospitals and emergency contacts in one tap.</p>
+            <div class="bento-overlay"></div>
+            <h3>Quiet Confidence</h3>
+            <p>Safety shouldn't be a search. Instant access to local emergency services and hospitals, everywhere.</p>
         </div>
 
         <div class="bento-item large reveal">
-            <img src="https://images.unsplash.com/photo-1502364295214-fc2f19a2b3b0?auto=format&fit=crop&w=1400&q=100" class="bento-img">
-            <div class="overlay"></div>
-            <h3>Smart Itineraries</h3>
-            <p>Locora handles the logistics. You enjoy the destination.</p>
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1400&q=100" class="bento-img">
+            <div class="bento-overlay"></div>
+            <h3>Logistics in Harmony</h3>
+            <p>Our algorithms curate the most logical flow for your day. We handle the routing; you capture the memories.</p>
         </div>
 
         <div class="bento-item full reveal">
-            <h3>Know where to go.<br><span style="color: var(--accent);">Avoid the noise.</span></h3>
-            <p style="margin-top: 24px; max-width: 650px; margin-left: auto; margin-right: auto;">
-                From a 3-day business trip to a world tour — Locora digitizes your journey so you move like a local from the first minute.
-            </p>
+            <h3>Belonging isn't a place.<br><span style="color: var(--accent);">It's a state of mind.</span></h3>
+            <p>From 48-hour business sprints to six-month soul searches, Locora digitizes your global life. See your progress, unlock the world, and never feel like a stranger again.</p>
         </div>
     </div>
 
-    <section class="hero reveal" style="height: 50vh;">
-        <h2 style="font-size: 48px;">Ready to be a local?</h2>
-        <p>Book a short call to see Locora in action.</p>
-        <a href="https://calendly.com/katiukha2005/30min" class="btn">Book a call</a>
+    <section class="hero reveal" style="height: 60vh;">
+        <h2 style="font-size: clamp(32px, 5vw, 64px);">The world is waiting.</h2>
+        <p>Take the first step toward effortless travel. Book your demo today.</p>
+        <a href="https://calendly.com/katiukha2005/30min" class="btn">Schedule your meeting</a>
     </section>
 
     <footer>
-        &copy; 2026 Locora Inc. All rights reserved. Designed for the curious.
+        &copy; 2026 Locora Inc. Elevating global movement. All rights reserved.
     </footer>
 
     <script>
